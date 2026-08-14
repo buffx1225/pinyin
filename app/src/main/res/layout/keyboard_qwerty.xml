@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 26 键 QWERTY 拼音键盘 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/keyboard_bg"
+    android:padding="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal">
+        <TextView style="@style/KeyText" android:tag="q" android:text="q" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="w" android:text="w" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="e" android:text="e" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="r" android:text="r" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="t" android:text="t" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="y" android:text="y" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="u" android:text="u" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="i" android:text="i" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="o" android:text="o" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="p" android:text="p" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+        <TextView style="@style/KeyText" android:tag="a" android:text="a" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="s" android:text="s" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="d" android:text="d" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="f" android:text="f" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="g" android:text="g" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="h" android:text="h" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="j" android:text="j" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="k" android:text="k" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="l" android:text="l" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal">
+        <TextView android:tag="shift" style="@style/KeyText" android:text="↑" android:layout_width="46dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView style="@style/KeyText" android:tag="z" android:text="z" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="x" android:text="x" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="c" android:text="c" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="v" android:text="v" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="b" android:text="b" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="n" android:text="n" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView style="@style/KeyText" android:tag="m" android:text="m" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView android:tag="delete" style="@style/KeyText" android:text="⌫" android:layout_width="46dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal">
+        <TextView android:tag="symbol" style="@style/KeyText" android:textSize="16sp" android:text="符" android:layout_width="48dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView android:tag="comma" style="@style/KeyText" android:text="，" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView android:tag="space" style="@style/KeyText" android:text="空格" android:layout_width="0dp" android:layout_weight="4" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView android:tag="period" style="@style/KeyText" android:text="。" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
+        <TextView android:tag="enter" style="@style/KeyText" android:textSize="16sp" android:text="换行" android:layout_width="56dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+    </LinearLayout>
+
+</LinearLayout>

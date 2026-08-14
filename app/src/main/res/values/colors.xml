@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="key_bg">#FFFFFFFF</color>
+    <color name="key_bg_alt">#FFE7E9EE</color>
+    <color name="key_bg_func">#FFD3D9E0</color>
+    <color name="key_text">#FF1F2329</color>
+    <color name="key_pressed">#FFC8CDD6</color>
+    <color name="keyboard_bg">#FFF0F2F5</color>
+    <color name="candidate_bg">#FFFFFFFF</color>
+    <color name="candidate_text">#FF1F2329</color>
+    <color name="candidate_highlight">#FF1677FF</color>
+    <color name="compose_text">#FF1677FF</color>
+    <color name="handwriting_stroke">#FF1677FF</color>
+    <color name="handwriting_bg">#FFFFFFFF</color>
+</resources>

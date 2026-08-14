@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">简易拼音输入法</string>
+    <string name="subtype_zh_pinyin">中文 拼音</string>
+    <string name="subtype_en">English</string>
+
+    <string name="mode_qwerty">26 键</string>
+    <string name="mode_t9">九键</string>
+    <string name="mode_handwriting">手写</string>
+    <string name="mode_english">英文</string>
+    <string name="settings_fuzzy">模糊音</string>
+    <string name="handwriting_clear">清除</string>
+    <string name="handwriting_recognize">识别</string>
+</resources>
