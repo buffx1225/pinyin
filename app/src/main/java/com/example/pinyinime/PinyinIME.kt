@@ -15,11 +15,11 @@ import com.example.pinyinime.databinding.InputBinding
  * 输入法主服务。
  *
  * 功能：
- * - 中文拼音输入（26 键 / 九键）+ 候选联想 + 模糊音
+ * - 中文拼音输入（26 键 / 九键）+ 候选联想 + 模糊音（默认开启）
  * - 英文直接上屏模式
  *
  * 布局（从顶到底）：
- * - 顶部状态栏：模糊音开关 + 删除
+ * - 顶部状态栏：删除按钮
  * - 拼音显示行：大号显示正在输入的拼音
  * - 候选词行：横滑选择
  * - 键盘：26键 或 九键
@@ -37,7 +37,6 @@ class PinyinIME : InputMethodService() {
 
     private var keyboardMode = KeyboardMode.QWERTY
     private var lang = Lang.ZH
-    private var fuzzyOn = false
 
     private var compose = StringBuilder()
     private var candidates = listOf<Candidate>()
@@ -45,28 +44,18 @@ class PinyinIME : InputMethodService() {
     override fun onCreate() {
         super.onCreate()
         dict = Dictionary.load(this)
-        engine = PinyinEngine(dict)
+        engine = PinyinEngine(dict).apply {
+            // 模糊音默认开启
+            fuzzy = PinyinEngine.FuzzyRule.values().toSet()
+        }
         t9 = T9Decoder(engine)
     }
 
     override fun onCreateInputView(): View {
         binding = InputBinding.inflate(LayoutInflater.from(this))
-        binding.btnFuzzy.setOnClickListener { toggleFuzzy() }
         binding.btnBackspace.setOnClickListener { onBackspace() }
         applyKeyboard()
-        updateFuzzyBtn()
         return binding.root
-    }
-
-    private fun toggleFuzzy() {
-        fuzzyOn = !fuzzyOn
-        engine.fuzzy = if (fuzzyOn) PinyinEngine.FuzzyRule.values().toSet() else emptySet()
-        refreshCandidates()
-        updateFuzzyBtn()
-    }
-
-    private fun updateFuzzyBtn() {
-        binding.btnFuzzy.text = if (fuzzyOn) "模糊音✓" else getString(R.string.settings_fuzzy)
     }
 
     /** 根据当前模式加载对应键盘布局并绑定按键监听 */
