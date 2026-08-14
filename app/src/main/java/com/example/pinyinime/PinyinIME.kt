@@ -17,16 +17,17 @@ import com.example.pinyinime.databinding.InputBinding
  * 功能：
  * - 中文拼音输入（26 键 / 九键）+ 候选联想 + 模糊音
  * - 英文直接上屏模式
- * - 手写输入（笔画采集 + 模板识别）
- * - 键盘模式切换：26键 / 九键 / 手写 / 英文
  *
- * 输入状态：
- * - compose：当前正在输入的拼音串（未上屏）
- * - candidates：当前候选列表
+ * 布局（从顶到底）：
+ * - 顶部状态栏：模糊音开关 + 删除
+ * - 拼音显示行：大号显示正在输入的拼音
+ * - 候选词行：横滑选择
+ * - 键盘：26键 或 九键
+ * - 键盘底部行：符 | 标点 | 空格 | 中英切换 | 换行
  */
 class PinyinIME : InputMethodService() {
 
-    private enum class KeyboardMode { QWERTY, T9, HANDWRITING, ENGLISH }
+    private enum class KeyboardMode { QWERTY, T9 }
     private enum class Lang { ZH, EN }
 
     private lateinit var binding: InputBinding
@@ -38,8 +39,8 @@ class PinyinIME : InputMethodService() {
     private var lang = Lang.ZH
     private var fuzzyOn = false
 
-    private var compose = StringBuilder()        // 正在输入的拼音/数字串
-    private var candidates = listOf<Candidate>() // 当前候选
+    private var compose = StringBuilder()
+    private var candidates = listOf<Candidate>()
 
     override fun onCreate() {
         super.onCreate()
@@ -50,34 +51,11 @@ class PinyinIME : InputMethodService() {
 
     override fun onCreateInputView(): View {
         binding = InputBinding.inflate(LayoutInflater.from(this))
-        binding.btnMode.setOnClickListener { cycleMode() }
         binding.btnFuzzy.setOnClickListener { toggleFuzzy() }
-        binding.btnLang.setOnClickListener { toggleLang() }
         binding.btnBackspace.setOnClickListener { onBackspace() }
         applyKeyboard()
+        updateFuzzyBtn()
         return binding.root
-    }
-
-    /** 切换键盘模式：26键 -> 九键 -> 手写 -> 26键 */
-    private fun cycleMode() {
-        keyboardMode = when (keyboardMode) {
-            KeyboardMode.QWERTY -> KeyboardMode.T9
-            KeyboardMode.T9 -> KeyboardMode.HANDWRITING
-            KeyboardMode.HANDWRITING -> KeyboardMode.QWERTY
-            KeyboardMode.ENGLISH -> KeyboardMode.QWERTY
-        }
-        if (lang == Lang.EN) lang = Lang.ZH
-        applyKeyboard()
-    }
-
-    private fun toggleLang() {
-        lang = if (lang == Lang.ZH) Lang.EN else Lang.ZH
-        if (lang == Lang.EN) {
-            keyboardMode = KeyboardMode.ENGLISH
-        } else {
-            keyboardMode = KeyboardMode.QWERTY
-        }
-        applyKeyboard()
     }
 
     private fun toggleFuzzy() {
@@ -99,33 +77,26 @@ class PinyinIME : InputMethodService() {
             when (keyboardMode) {
                 KeyboardMode.QWERTY -> R.layout.keyboard_qwerty
                 KeyboardMode.T9 -> R.layout.keyboard_t9
-                KeyboardMode.HANDWRITING -> R.layout.keyboard_handwriting
-                KeyboardMode.ENGLISH -> R.layout.keyboard_qwerty
             },
             container, false
         )
         container.addView(view)
         bindKeys(view)
+        updateBottomRowTexts(view)
+    }
 
-        binding.btnMode.text = when (keyboardMode) {
-            KeyboardMode.QWERTY -> getString(R.string.mode_qwerty)
-            KeyboardMode.T9 -> getString(R.string.mode_t9)
-            KeyboardMode.HANDWRITING -> getString(R.string.mode_handwriting)
-            KeyboardMode.ENGLISH -> getString(R.string.mode_english)
+    /** 更新底部模式切换按钮的文字 */
+    private fun updateBottomRowTexts(view: View) {
+        val modeBtn = view.findViewById<TextView>(R.id.modeSwitch)
+        modeBtn?.text = when (keyboardMode) {
+            KeyboardMode.QWERTY -> "九键"
+            KeyboardMode.T9 -> "26键"
         }
-        binding.btnLang.text = if (lang == Lang.EN) getString(R.string.mode_english) else "中文"
-
-        if (keyboardMode == KeyboardMode.HANDWRITING) {
-            val hw = view.findViewById<HandwritingView>(R.id.handwritingView)
-            hw.onRecognized = { cands ->
-                if (cands.isNotEmpty()) {
-                    // 把识别候选显示在候选栏供用户选择
-                    candidates = cands.map { Candidate(it, "", 1) }
-                    showCandidates()
-                }
-            }
+        val langBtn = view.findViewById<TextView>(R.id.langSwitch)
+        langBtn?.text = when (lang) {
+            Lang.ZH -> "中英"
+            Lang.EN -> "中"
         }
-        updateFuzzyBtn()
     }
 
     /** 递归绑定键盘内所有带 tag 的按键 */
@@ -149,7 +120,6 @@ class PinyinIME : InputMethodService() {
                 }
             }
             tag.length == 1 && tag[0].isDigit() -> {
-                // 九键数字
                 if (lang == Lang.EN) {
                     currentInputConnection?.commitText(tag, 1)
                 } else {
@@ -163,21 +133,37 @@ class PinyinIME : InputMethodService() {
             tag == "comma" -> commitPunct("，")
             tag == "period" -> commitPunct("。")
             tag == "symbol" -> commitPunct("、")
-            tag == "shift" -> { /* 预留：大小写切换，英文模式可扩展 */ }
-            tag == "hw_clear" -> {
-                val v = binding.keyboardContainer.findViewById<HandwritingView>(R.id.handwritingView)
-                v?.clear()
-            }
-            tag == "hw_recognize" -> {
-                val v = binding.keyboardContainer.findViewById<HandwritingView>(R.id.handwritingView)
-                v?.recognize()
-            }
+            tag == "modeSwitch" -> switchMode()
+            tag == "langSwitch" -> switchLang()
         }
+    }
+
+    private fun switchMode() {
+        keyboardMode = when (keyboardMode) {
+            KeyboardMode.QWERTY -> KeyboardMode.T9
+            KeyboardMode.T9 -> KeyboardMode.QWERTY
+        }
+        applyKeyboard()
+    }
+
+    private fun switchLang() {
+        lang = if (lang == Lang.ZH) Lang.EN else Lang.ZH
+        if (lang == Lang.EN) {
+            // 英文模式：清空 compose 和候选，直接上屏字母
+            compose.clear()
+            candidates = emptyList()
+            binding.composeView.text = ""
+            showCandidates()
+        } else {
+            refreshCandidates()
+        }
+        // 更新底部按钮文字
+        val view = binding.keyboardContainer.getChildAt(0)
+        updateBottomRowTexts(view)
     }
 
     private fun onSpace() {
         if (compose.isNotEmpty() && candidates.isNotEmpty()) {
-            // 优先上屏首选候选
             pickCandidate(0)
         } else {
             currentInputConnection?.commitText(" ", 1)
@@ -186,7 +172,6 @@ class PinyinIME : InputMethodService() {
 
     private fun onEnter() {
         if (compose.isNotEmpty()) {
-            // 放弃候选，把拼音原文上屏
             currentInputConnection?.commitText(compose.toString(), 1)
             compose.clear()
             refreshCandidates()
@@ -214,12 +199,12 @@ class PinyinIME : InputMethodService() {
     /** 重新计算候选并刷新候选栏 */
     private fun refreshCandidates() {
         val input = compose.toString()
-        candidates = if (input.isBlank()) emptyList()
+        candidates = if (input.isBlank() || lang == Lang.EN) emptyList()
         else when (keyboardMode) {
             KeyboardMode.T9 -> t9.query(input)
-            KeyboardMode.ENGLISH -> emptyList()
             else -> engine.query(input)
         }
+        // 显示拼音：如果是九键，把数字映射回拼音显示
         binding.composeView.text = input
         showCandidates()
     }
@@ -238,36 +223,27 @@ class PinyinIME : InputMethodService() {
             }
             container.addView(tv)
         }
-        // 滚回开头
         binding.candidateScroll.post {
             binding.candidateScroll.fullScroll(HorizontalScrollView.FOCUS_LEFT)
         }
     }
 
-    /** 选择一个候选上屏，并从 compose 中消耗对应长度 */
+    /** 选择一个候选上屏 */
     private fun pickCandidate(index: Int) {
         if (index < 0 || index >= candidates.size) return
         val c = candidates[index]
         currentInputConnection?.commitText(c.word, 1)
 
-        if (keyboardMode == KeyboardMode.T9) {
-            // 九键：根据该候选对应拼音的音节数估算消耗的数字位数
-            val consumed = estimateT9Consumed(c.pinyin)
-            if (consumed > 0 && compose.length >= consumed) {
-                compose.delete(0, consumed)
-            } else {
-                compose.clear()
-            }
-        } else {
-            // 26键：按候选拼音长度消耗
-            val consumed = c.pinyin.length
-            if (consumed > 0 && compose.length >= consumed) {
-                compose.delete(0, consumed)
-            } else {
-                compose.clear()
-            }
+        val consumed = when (keyboardMode) {
+            KeyboardMode.T9 -> estimateT9Consumed(c.pinyin)
+            KeyboardMode.QWERTY -> c.pinyin.length
         }
-        // 若仍有剩余拼音，继续给出候选；否则尝试整词联想后的下一字联想
+        if (consumed > 0 && compose.length >= consumed) {
+            compose.delete(0, consumed)
+        } else {
+            compose.clear()
+        }
+
         if (compose.isNotEmpty()) {
             refreshCandidates()
         } else {
@@ -297,7 +273,6 @@ class PinyinIME : InputMethodService() {
 
     override fun onStartInput(info: EditorInfo, restarting: Boolean) {
         super.onStartInput(info, restarting)
-        // 进入密码/数字字段时，重置输入态
         val variation = info.inputType and InputType.TYPE_MASK_VARIATION
         if (variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
             variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD

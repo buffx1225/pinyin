@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 26 键 QWERTY 拼音键盘 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -44,7 +43,7 @@
         android:layout_width="match_parent"
         android:layout_height="46dp"
         android:orientation="horizontal">
-        <TextView android:tag="shift" style="@style/KeyText" android:text="↑" android:layout_width="46dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView android:tag="modeSwitch" style="@style/KeyText" android:textSize="14sp" android:text="九键" android:layout_width="46dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
         <TextView style="@style/KeyText" android:tag="z" android:text="z" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
         <TextView style="@style/KeyText" android:tag="x" android:text="x" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
         <TextView style="@style/KeyText" android:tag="c" android:text="c" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
@@ -59,11 +58,12 @@
         android:layout_width="match_parent"
         android:layout_height="46dp"
         android:orientation="horizontal">
-        <TextView android:tag="symbol" style="@style/KeyText" android:textSize="16sp" android:text="符" android:layout_width="48dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView android:tag="symbol" style="@style/KeyText" android:textSize="14sp" android:text="符" android:layout_width="48dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
         <TextView android:tag="comma" style="@style/KeyText" android:text="，" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
         <TextView android:tag="space" style="@style/KeyText" android:text="空格" android:layout_width="0dp" android:layout_weight="4" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
         <TextView android:tag="period" style="@style/KeyText" android:text="。" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg"/>
-        <TextView android:tag="enter" style="@style/KeyText" android:textSize="16sp" android:text="换行" android:layout_width="56dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView android:tag="langSwitch" style="@style/KeyText" android:textSize="15sp" android:text="中英" android:layout_width="52dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
+        <TextView android:tag="enter" style="@style/KeyText" android:textSize="15sp" android:text="换行" android:layout_width="56dp" android:layout_height="match_parent" android:layout_margin="2dp" android:background="@drawable/key_bg_func"/>
     </LinearLayout>
 
 </LinearLayout>

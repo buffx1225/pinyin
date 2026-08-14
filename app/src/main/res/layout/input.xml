@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  输入法根视图：顶部候选区 + 下方键盘区。
-  候选区包含：功能按钮行(模式切换/模糊音/删除) + 拼音显示 + 候选词横滑列表。
+  输入法根视图：
+  顶部：模糊音开关
+  拼音显示行：大号显示正在输入的拼音
+  候选词行：横滑选择
+  键盘区：动态加载 QWERTY 或 T9
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -9,53 +12,26 @@
     android:orientation="vertical"
     android:background="@color/keyboard_bg">
 
-    <!-- 顶部工具栏 -->
+    <!-- 顶部状态栏：模糊音开关 + 删除 -->
     <LinearLayout
-        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="38dp"
+        android:layout_height="36dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:background="@color/candidate_bg"
-        android:paddingStart="6dp"
-        android:paddingEnd="6dp">
-
-        <TextView
-            android:id="@+id/btnMode"
-            style="@style/KeyText"
-            android:textSize="14sp"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/mode_qwerty"
-            android:background="@drawable/key_bg_func" />
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
 
         <TextView
             android:id="@+id/btnFuzzy"
             style="@style/KeyText"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:layout_marginStart="6dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="@string/settings_fuzzy"
-            android:background="@drawable/key_bg_func" />
-
-        <TextView
-            android:id="@+id/btnLang"
-            style="@style/KeyText"
-            android:textSize="14sp"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:layout_marginStart="6dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/mode_english"
             android:background="@drawable/key_bg_func" />
 
         <Space
@@ -68,46 +44,52 @@
             android:layout_width="40dp"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:padding="8dp"
+            android:padding="6dp"
             android:src="@android:drawable/ic_input_delete"
             android:background="@drawable/key_bg_func"
-            android:contentDescription="@string/mode_qwerty" />
+            android:contentDescription="delete" />
     </LinearLayout>
 
-    <!-- 拼音显示 + 候选词 -->
+    <!-- 拼音显示行：大号居中显示正在输入的拼音，像图三 ni'hao 那样 -->
     <LinearLayout
-        android:id="@+id/candidateBar"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="44dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="@color/candidate_bg">
+        android:background="@color/candidate_bg"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
 
         <TextView
             android:id="@+id/composeView"
-            style="@style/ComposeText"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
+            android:textSize="22sp"
+            android:textColor="@color/compose_text"
+            android:textStyle="bold"
             android:text="" />
-
-        <HorizontalScrollView
-            android:id="@+id/candidateScroll"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/candidateContainer"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical" />
-        </HorizontalScrollView>
     </LinearLayout>
 
-    <!-- 键盘容器：运行时动态切换 QWERTY / T9 / 手写 / 英文 -->
+    <!-- 候选词行 -->
+    <HorizontalScrollView
+        android:id="@+id/candidateScroll"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:scrollbars="none"
+        android:background="@color/candidate_bg"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <LinearLayout
+            android:id="@+id/candidateContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical" />
+    </HorizontalScrollView>
+
+    <!-- 键盘容器：运行时动态切换 QWERTY / T9 -->
     <FrameLayout
         android:id="@+id/keyboardContainer"
         android:layout_width="match_parent"
